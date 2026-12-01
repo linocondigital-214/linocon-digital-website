@@ -1,5 +1,11 @@
 {
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }],
+  "rewrites": [
+    { "source": "/(admin|clients|finance|progress)", "destination": "/index.html" },
+    { "source": "/(admin|clients|finance|progress)/:path*", "destination": "/index.html" },
+    { "source": "/books/demo", "destination": "/index.html" },
+    { "source": "/bundles", "destination": "/index.html" },
+    { "source": "/articles/:slug", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(progress|clients)(.*)",

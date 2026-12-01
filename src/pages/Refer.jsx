@@ -4,6 +4,7 @@ import { m } from 'framer-motion'
 import Reveal from '../components/Reveal'
 import { Eyebrow, Headline, PageSections } from '../components/PageSections'
 import { mailtoLink, sendLead } from '../lib/leads'
+import SpamTrap, { isBot } from '../components/SpamTrap'
 import { track } from '../lib/analytics'
 import usePageMeta from '../lib/usePageMeta'
 
@@ -155,6 +156,10 @@ function ReferForm() {
 
   async function handleSubmit(e) {
     e.preventDefault()
+    if (isBot(e.target)) {
+      setStatus('sent')
+      return
+    }
     const form = e.target
     const fields = {
       your_name: form.yourName.value,
@@ -214,6 +219,7 @@ function ReferForm() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-4 min-w-0">
+              <SpamTrap />
               <span className={group}>About you</span>
               <label className="sr-only" htmlFor="refer-your-name">Your name</label>
               <input id="refer-your-name" name="yourName" type="text" required autoComplete="name" placeholder="Your name" className={input} />

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Reveal from '../Reveal'
 import { mailtoLink, sendLead } from '../../lib/leads'
+import SpamTrap, { isBot } from '../SpamTrap'
 import { track } from '../../lib/analytics'
 
 // "What do you need help with?" choices. The answer comes through in the
@@ -21,6 +22,10 @@ export default function Audit() {
 
   async function handleSubmit(e) {
     e.preventDefault()
+    if (isBot(e.target)) {
+      setStatus('sent')
+      return
+    }
     const form = e.target
     const fields = {
       website: form.website.value,
@@ -73,6 +78,7 @@ export default function Audit() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              <SpamTrap />
               <label className="sr-only" htmlFor="audit-website">Your website</label>
               <input
                 id="audit-website"

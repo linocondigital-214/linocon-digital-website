@@ -4,6 +4,7 @@ import { m } from 'framer-motion'
 import Reveal from '../components/Reveal'
 import { Eyebrow, Headline, SECTIONS } from '../components/PageSections'
 import { GMAIL_ACCOUNT, mailtoLink, sendLead } from '../lib/leads'
+import SpamTrap, { isBot } from '../components/SpamTrap'
 import { track } from '../lib/analytics'
 import usePageMeta from '../lib/usePageMeta'
 
@@ -210,6 +211,10 @@ function SwitchForm() {
 
   async function handleSubmit(e) {
     e.preventDefault()
+    if (isBot(e.target)) {
+      setStatus('sent')
+      return
+    }
     const form = e.target
     const takeOver = [...form.querySelectorAll('input[name="takeOver"]:checked')].map((el) => el.value)
     const fields = {
@@ -272,6 +277,7 @@ function SwitchForm() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-4 min-w-0">
+              <SpamTrap />
               <span className={group}>About you</span>
               <label className="sr-only" htmlFor="switch-name">Your name</label>
               <input id="switch-name" name="yourName" type="text" required autoComplete="name" placeholder="Your name" className={input} />

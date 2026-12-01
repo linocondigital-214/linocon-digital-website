@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal'
 import { CONTACT_EMAIL, OFFICE_HOURS, OFFICE_PHONE, OFFICE_PHONE_TEL, sendLead } from '../lib/leads'
+import SpamTrap, { isBot } from '../components/SpamTrap'
 import { track } from '../lib/analytics'
 import EmailUs from '../components/EmailUs'
 import usePageMeta from '../lib/usePageMeta'
@@ -17,6 +18,10 @@ export default function BookCall() {
 
   async function handleSubmit(e) {
     e.preventDefault()
+    if (isBot(e.target)) {
+      setStatus('scheduling')
+      return
+    }
     setStatus('submitting')
 
     const form = e.target
@@ -75,6 +80,7 @@ export default function BookCall() {
         {(status === 'form' || status === 'submitting') && (
           <Reveal delay={0.15}>
             <form onSubmit={handleSubmit} className="flex flex-col gap-5 max-w-lg">
+              <SpamTrap />
               <Field label="Full name" name="name" type="text" required />
               <Field label="Email" name="email" type="email" required />
               <Field label="Company / website" name="company" type="text" required />
