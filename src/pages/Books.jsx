@@ -5,6 +5,7 @@ import Reveal from '../components/Reveal'
 import { Eyebrow, Headline, PageSections } from '../components/PageSections'
 import { BOOKS_PLANS } from '../lib/books'
 import { mailtoLink, sendLead } from '../lib/leads'
+import SpamTrap, { isBot } from '../components/SpamTrap'
 import { track } from '../lib/analytics'
 import usePageMeta from '../lib/usePageMeta'
 
@@ -283,6 +284,10 @@ function Waitlist() {
 
   async function handleSubmit(e) {
     e.preventDefault()
+    if (isBot(e.target)) {
+      setStatus('sent')
+      return
+    }
     const form = e.target
     const fields = {
       name: form.name.value,
@@ -335,6 +340,7 @@ function Waitlist() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-4 min-w-0">
+              <SpamTrap />
               <label className="sr-only" htmlFor="books-name">Your name</label>
               <input id="books-name" name="name" type="text" required placeholder="Your name" className={input} />
               <label className="sr-only" htmlFor="books-email">Your email</label>

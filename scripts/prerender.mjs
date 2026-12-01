@@ -94,6 +94,20 @@ for (const route of routes) {
   }
 }
 
+// 404.html: Vercel serves this, with a real 404 status, for any address the
+// site doesn't have (only private app pages are sent to index.html, see
+// vercel.json). It's the plain app shell marked noindex; the app then shows
+// the "Page not found" page with links back into the site.
+{
+  const notFoundTitle = 'Page not found | LinoCon Digital'
+  let page = template
+    .replace(/<title>[^<]*<\/title>/, `<title>${notFoundTitle}</title>`)
+    .replace('</head>', '  <meta name="robots" content="noindex" />\n  </head>')
+  page = setMeta(page, 'property', 'og:title', notFoundTitle)
+  page = setMeta(page, 'name', 'twitter:title', notFoundTitle)
+  await writeFile(path.join(dist, '404.html'), page)
+}
+
 await rm(ssrOut, { recursive: true, force: true })
 console.log(`prerender: ${routes.length - failed} of ${routes.length} pages saved as HTML`)
 if (upcoming.size) console.log(`prerender: ${upcoming.size} upcoming article(s) left out until their date`)
