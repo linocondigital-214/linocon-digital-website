@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal'
-import { CONTACT_EMAIL, OFFICE_PHONE, OFFICE_PHONE_TEL, sendLead } from '../lib/leads'
+import { CONTACT_EMAIL, OFFICE_HOURS, OFFICE_PHONE, OFFICE_PHONE_TEL, sendLead } from '../lib/leads'
 import { track } from '../lib/analytics'
 import EmailUs from '../components/EmailUs'
 import usePageMeta from '../lib/usePageMeta'
@@ -68,7 +68,7 @@ export default function BookCall() {
             <a href={OFFICE_PHONE_TEL} className="underline underline-offset-4 whitespace-nowrap">
               {OFFICE_PHONE}
             </a>
-            .
+            . We answer the phone {OFFICE_HOURS}.
           </p>
         </Reveal>
 
