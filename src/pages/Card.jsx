@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Mark from '../components/Logo'
 import { SOCIALS } from '../components/sections/Footer'
-import { CONTACT_EMAIL, OFFICE_PHONE, OFFICE_PHONE_TEL } from '../lib/leads'
+import { CONTACT_EMAIL, OFFICE_HOURS, OFFICE_PHONE, OFFICE_PHONE_TEL } from '../lib/leads'
 import { track } from '../lib/analytics'
 import usePageMeta from '../lib/usePageMeta'
 import EmailUs from '../components/EmailUs'
@@ -74,6 +74,7 @@ export default function Card() {
           </EmailUs>
           <Row href="/" label="Website" value="linocondigital.com" internal />
           <Row href="/book" label="Book a free call" value="Pick a time that suits you" internal />
+          <Row label="Hours" value={OFFICE_HOURS} />
           <Row label="Based in Vancouver, BC" value="Working across Canada & the US" />
         </div>
 

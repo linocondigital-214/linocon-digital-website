@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Logo } from '../Logo'
 import EmailUs from '../EmailUs'
-import { CONTACT_EMAIL, GOOGLE_REVIEW_URL, OFFICE_PHONE, OFFICE_PHONE_TEL } from '../../lib/leads'
+import { CONTACT_EMAIL, GOOGLE_REVIEW_URL, OFFICE_HOURS, OFFICE_PHONE, OFFICE_PHONE_TEL } from '../../lib/leads'
 import { SERVICES, servicePath } from '../../lib/services'
 import { BOOKS } from '../../lib/books'
 import { BUNDLES, bundlePath } from '../../lib/bundles'
@@ -136,6 +136,7 @@ export default function Footer() {
               <span className="block mt-2">
                 Based in Vancouver, BC. Working remotely with small businesses across Canada and the US. Prices in CAD.
               </span>
+              <span className="block mt-2">Hours: {OFFICE_HOURS}</span>
             </p>
             <div className="flex flex-wrap items-center gap-2.5">
               <Link
