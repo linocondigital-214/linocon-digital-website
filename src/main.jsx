@@ -3,12 +3,20 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { LazyMotion, domAnimation } from 'framer-motion'
 import './index.css'
-import App from './App.jsx'
+import App, { preloadPage } from './App.jsx'
 import { startLeadTracking } from './lib/analytics'
 
 startLeadTracking()
 
-createRoot(document.getElementById('root')).render(
+// On a ready-made page the visitor is already reading the content (the
+// loading logo is hidden, see scripts/prerender.mjs). Load that page's file
+// first so the site takes over without the page blinking empty.
+const rootEl = document.getElementById('root')
+const splash = document.getElementById('splash')
+const showingPage = splash && splash.style.display === 'none'
+const ready = showingPage ? preloadPage(window.location.pathname).catch(() => {}) : Promise.resolve()
+
+ready.then(() => createRoot(rootEl).render(
   <StrictMode>
     {/* LazyMotion + the `m` component (instead of `motion`) ships only the
         animation features this site uses, keeping framer-motion's weight
@@ -20,4 +28,4 @@ createRoot(document.getElementById('root')).render(
       </BrowserRouter>
     </LazyMotion>
   </StrictMode>,
-)
+))

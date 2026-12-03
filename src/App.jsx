@@ -8,24 +8,41 @@ import useCanonical from './lib/useCanonical'
 import usePrivatePage from './lib/usePrivatePage'
 import { AREAS, areaPath } from './lib/areaPages'
 
-const BookCall = lazy(() => import('./pages/BookCall'))
-const Articles = lazy(() => import('./pages/Articles'))
-const Article = lazy(() => import('./pages/Article'))
-const Service = lazy(() => import('./pages/Service'))
-const Bundle = lazy(() => import('./pages/Bundle'))
-const ProcessStep = lazy(() => import('./pages/ProcessStep'))
-const About = lazy(() => import('./pages/About'))
-const Privacy = lazy(() => import('./pages/Privacy'))
-const Disclaimer = lazy(() => import('./pages/Disclaimer'))
-const Pay = lazy(() => import('./pages/Pay'))
-const Books = lazy(() => import('./pages/Books'))
+// Public pages are split into their own files and load on demand. lazyPage
+// also lets main.jsx load the opened page's file before the site takes over
+// from the ready-made HTML, so the page never blinks empty (see preloadPage).
+function lazyPage(load) {
+  let loaded = null
+  const Lazy = lazy(load)
+  function Page(props) {
+    const Component = loaded || Lazy
+    return <Component {...props} />
+  }
+  Page.preload = () =>
+    load().then((m) => {
+      loaded = m.default
+    })
+  return Page
+}
+
+const BookCall = lazyPage(() => import('./pages/BookCall'))
+const Articles = lazyPage(() => import('./pages/Articles'))
+const Article = lazyPage(() => import('./pages/Article'))
+const Service = lazyPage(() => import('./pages/Service'))
+const Bundle = lazyPage(() => import('./pages/Bundle'))
+const ProcessStep = lazyPage(() => import('./pages/ProcessStep'))
+const About = lazyPage(() => import('./pages/About'))
+const Privacy = lazyPage(() => import('./pages/Privacy'))
+const Disclaimer = lazyPage(() => import('./pages/Disclaimer'))
+const Pay = lazyPage(() => import('./pages/Pay'))
+const Books = lazyPage(() => import('./pages/Books'))
 const BooksDemo = lazy(() => import('./pages/BooksDemo'))
-const Refer = lazy(() => import('./pages/Refer'))
-const Switch = lazy(() => import('./pages/Switch'))
-const Card = lazy(() => import('./pages/Card'))
-const WhoWeWorkWith = lazy(() => import('./pages/WhoWeWorkWith'))
-const UsBusinesses = lazy(() => import('./pages/UsBusinesses'))
-const Area = lazy(() => import('./pages/Area'))
+const Refer = lazyPage(() => import('./pages/Refer'))
+const Switch = lazyPage(() => import('./pages/Switch'))
+const Card = lazyPage(() => import('./pages/Card'))
+const WhoWeWorkWith = lazyPage(() => import('./pages/WhoWeWorkWith'))
+const UsBusinesses = lazyPage(() => import('./pages/UsBusinesses'))
+const Area = lazyPage(() => import('./pages/Area'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const Portal = lazy(() => import('./pages/Portal'))
 const Admin = lazy(() => import('./pages/Admin'))
@@ -34,6 +51,33 @@ const ClientPreview = lazy(() => import('./pages/ClientEdit').then((m) => ({ def
 const Finance = lazy(() => import('./pages/Finance'))
 const ClientDocEdit = lazy(() => import('./pages/ClientDoc').then((m) => ({ default: m.ClientDocEdit })))
 const ClientDocView = lazy(() => import('./pages/ClientDoc').then((m) => ({ default: m.ClientDocView })))
+
+// Which page file a public address needs (used by main.jsx, see lazyPage).
+const PUBLIC_PAGES = [
+  [/^\/book$/, BookCall],
+  [/^\/articles$/, Articles],
+  [/^\/articles\/[^/]+$/, Article],
+  [/^\/services\/[^/]+$/, Service],
+  [/^\/bundles\/[^/]+$/, Bundle],
+  [/^\/process\/[^/]+$/, ProcessStep],
+  [/^\/about$/, About],
+  [/^\/privacy$/, Privacy],
+  [/^\/disclaimer$/, Disclaimer],
+  [/^\/pay$/, Pay],
+  [/^\/books$/, Books],
+  [/^\/refer$/, Refer],
+  [/^\/switch$/, Switch],
+  [/^\/card$/, Card],
+  [/^\/who-we-work-with$/, WhoWeWorkWith],
+  [/^\/us-businesses$/, UsBusinesses],
+]
+
+export function preloadPage(pathname) {
+  const path = pathname.replace(/\/+$/, '') || '/'
+  if (AREAS.some((a) => areaPath(a) === path)) return Area.preload()
+  const match = PUBLIC_PAGES.find(([pattern]) => pattern.test(path))
+  return match ? match[1].preload() : Promise.resolve()
+}
 
 // Client progress, admin and finance pages are private: no site menu or footer.
 // The Books demo and the digital business card are full screen, so they skip them too.

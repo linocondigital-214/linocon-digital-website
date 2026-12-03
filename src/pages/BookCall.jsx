@@ -43,13 +43,13 @@ export default function BookCall() {
   return (
     <section className="min-h-screen pt-40 pb-28">
       <div className="max-w-3xl mx-auto px-6 md:px-10">
-        <Reveal>
+        <Reveal fade={false}>
           <Link to="/" className="text-sm font-semibold text-text-secondary hover:text-text">
             &larr; Back to home
           </Link>
         </Reveal>
 
-        <Reveal delay={0.1} className="mt-6 mb-12">
+        <Reveal fade={false} delay={0.1} className="mt-6 mb-12">
           <h1 className="font-display font-bold text-4xl md:text-5xl leading-tight">
             Book a Strategy Call
           </h1>
