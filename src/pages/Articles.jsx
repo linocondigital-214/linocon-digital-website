@@ -12,7 +12,7 @@ export default function Articles() {
   return (
     <section className="min-h-screen pt-40 pb-28">
       <div className="max-w-6xl mx-auto px-6 md:px-10">
-        <Reveal className="mb-14 max-w-2xl">
+        <Reveal fade={false} className="mb-14 max-w-2xl">
           <span className="text-xs font-bold tracking-widest uppercase text-text-tertiary">
             Articles
           </span>

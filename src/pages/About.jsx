@@ -13,7 +13,7 @@ export default function About() {
   return (
     <section className="min-h-screen pt-40 pb-28">
       <div className="max-w-3xl mx-auto px-6 md:px-10">
-        <Reveal className="mb-12">
+        <Reveal fade={false} className="mb-12">
           <span className="text-xs font-bold tracking-widest uppercase text-text-tertiary">
             About LinoCon Digital
           </span>
@@ -22,7 +22,7 @@ export default function About() {
           </h1>
         </Reveal>
 
-        <Reveal className="prose-article">
+        <Reveal fade={false} className="prose-article">
           <p>
             Starting a business is exciting, and it&rsquo;s also hard. Every business wants to
             grow, and one of the best first steps is a website that shows the world what you can

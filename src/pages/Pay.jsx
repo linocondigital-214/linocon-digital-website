@@ -20,7 +20,7 @@ export default function Pay() {
   return (
     <section className="min-h-screen pt-40 pb-28">
       <div className="max-w-5xl mx-auto px-6 md:px-10">
-        <Reveal className="mb-14">
+        <Reveal fade={false} className="mb-14">
           <span className="text-sm font-bold tracking-widest uppercase text-orange">Payments</span>
           <h1 className="font-display font-bold text-4xl md:text-6xl leading-tight mt-4">
             Pay <span className="text-gradient">LinoCon Digital</span>

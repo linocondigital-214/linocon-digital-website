@@ -42,7 +42,8 @@ const all = Object.entries(files)
       imageAlt: data.imageAlt || '',
       draft: data.draft === 'true',
       minutes: readingTime(body),
-      html: marked.parse(body),
+      // Wide tables scroll sideways on phones; tabindex lets keyboard users scroll them too.
+      html: marked.parse(body).replaceAll('<table>', '<table tabindex="0">'),
     }
   })
   .filter((a) => !a.draft)

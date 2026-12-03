@@ -21,7 +21,7 @@ export default function Privacy() {
   return (
     <section className="min-h-screen pt-40 pb-28">
       <div className="max-w-3xl mx-auto px-6 md:px-10">
-        <Reveal className="mb-12">
+        <Reveal fade={false} className="mb-12">
           <span className="text-xs font-bold tracking-widest uppercase text-text-tertiary">
             Legal
           </span>

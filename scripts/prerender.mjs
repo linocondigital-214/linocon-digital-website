@@ -81,9 +81,14 @@ for (const route of routes) {
       const json = JSON.stringify(schema).replace(/</g, '\\u003c')
       page = page.replace('</head>', `  <script type="application/ld+json">${json}</script>\n  </head>`)
     }
-    // The page goes in after the loading logo, which stays on top until the
-    // site's code takes over, so visitors see no change.
-    page = page.replace(/(<div id="splash"[\s\S]*?<\/svg>\s*<\/div>)/, `$1${html}`)
+    // The page goes in after the loading logo. When a visitor opens this exact
+    // address, the logo is hidden straight away so they read the page while
+    // the site's code is still loading (faster first view, better for Google).
+    // The homepage file is also served for private app pages (see
+    // vercel.json); there the logo stays on top until the code takes over.
+    const own = JSON.stringify(route)
+    const reveal = `<script>if ((location.pathname.replace(/\\/+$/, '') || '/') === ${own}) document.getElementById('splash').style.display = 'none'</script>`
+    page = page.replace(/(<div id="splash"[\s\S]*?<\/svg>\s*<\/div>)/, `$1${reveal}${html}`)
 
     const file = route === '/' ? path.join(dist, 'index.html') : path.join(dist, route, 'index.html')
     await mkdir(path.dirname(file), { recursive: true })

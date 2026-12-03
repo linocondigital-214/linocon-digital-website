@@ -25,7 +25,7 @@ export default function SampleResult({ city, index = 0 }) {
           <span className="text-sm text-text-secondary">
             {trade.charAt(0).toUpperCase() + trade.slice(1)} in {place} · Open now
           </span>
-          <span className="text-sm text-blue truncate">yourbusiness.ca</span>
+          <span className="text-sm text-[#5b8cff] truncate">yourbusiness.ca</span>
           <div className="flex flex-wrap gap-2 pt-2">
             {['Website', 'Call', 'Directions'].map((b) => (
               <span key={b} className="rounded-full border border-white/15 px-4 py-1.5 text-sm font-semibold">

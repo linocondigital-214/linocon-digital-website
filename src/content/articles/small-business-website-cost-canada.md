@@ -54,7 +54,7 @@ Two quotes for "a website" can differ by thousands of dollars because they inclu
 
 A website builder can be a sensible starting point, especially when you're testing a new idea on a tight budget. Here's how the two options usually compare.
 
-| | DIY website builder | Professional website |
+| What to compare | DIY website builder | Professional website |
 | --- | --- | --- |
 | Upfront cost | Low | Higher |
 | Your time | Often 20 to 60+ hours | A few hours for input and reviews |
