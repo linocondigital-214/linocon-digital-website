@@ -3,6 +3,8 @@ title: "Website Planning Checklist: What to Prepare Before Hiring a Web Designer
 description: Planning a new business website? Use this practical checklist to prepare your goals, branding, content, pages, functionality, budget, and timeline before hiring a web designer.
 date: 2027-01-12T09:00:00-08:00
 category: Websites
+image: /articles/website-planning-checklist-before-hiring-a-web-designer
+imageAlt: A person filling in a website planning checklist next to a laptop showing goals, audience, pages and features, with the LinoCon Digital logo.
 ---
 
 Hiring a web designer is an important step in building your business online. A well-planned website can help people understand what you offer, decide whether your business is right for them, and take the next step—whether that means making an enquiry, booking a service, requesting a quote, or placing an order.
