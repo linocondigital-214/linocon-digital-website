@@ -7,6 +7,7 @@ import Home from './pages/Home'
 import useCanonical from './lib/useCanonical'
 import usePrivatePage from './lib/usePrivatePage'
 import { AREAS, areaPath } from './lib/areaPages'
+import { loadArticleHtml } from './lib/articles'
 
 // Public pages are split into their own files and load on demand. lazyPage
 // also lets main.jsx load the opened page's file before the site takes over
@@ -76,7 +77,11 @@ export function preloadPage(pathname) {
   const path = pathname.replace(/\/+$/, '') || '/'
   if (AREAS.some((a) => areaPath(a) === path)) return Area.preload()
   const match = PUBLIC_PAGES.find(([pattern]) => pattern.test(path))
-  return match ? match[1].preload() : Promise.resolve()
+  const page = match ? match[1].preload() : Promise.resolve()
+  // An article page also needs its own text before the site takes over.
+  const slug = path.match(/^\/articles\/([^/]+)$/)?.[1]
+  if (!slug) return page
+  return Promise.all([page, loadArticleHtml(slug)])
 }
 
 // Client progress, admin and finance pages are private: no site menu or footer.

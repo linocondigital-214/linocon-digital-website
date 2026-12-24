@@ -28,7 +28,7 @@ export default function Audit() {
     }
     const form = e.target
     const fields = {
-      website: form.website.value,
+      website: form.website.value.trim() || 'No website yet',
       email: form.email.value,
       location: form.location.value || 'Not given',
       need: form.need.value,
@@ -59,8 +59,9 @@ export default function Audit() {
               Find out what&#39;s costing you customers.
             </h2>
             <p className="text-lg text-text-secondary leading-relaxed">
-              Send us your website and we&#39;ll reply with the top fixes holding back your
-              Google rankings and enquiries. Free, with no obligation.
+              Send us your website or Facebook page and we&#39;ll reply with the top fixes holding
+              back your Google rankings and enquiries. No website yet? Leave it blank and we&#39;ll
+              tell you where to start. Free, with no obligation.
             </p>
             <p className="text-base font-semibold text-text">We reply within one business day.</p>
           </div>
@@ -72,20 +73,19 @@ export default function Audit() {
               </h3>
               <p className="text-text-secondary">
                 {status === 'sent'
-                  ? "We'll review your site and email your audit soon."
+                  ? "We'll review your business online and email your audit soon."
                   : 'Your email app should have opened with your details filled in. Just hit send.'}
               </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               <SpamTrap />
-              <label className="sr-only" htmlFor="audit-website">Your website</label>
+              <label className="sr-only" htmlFor="audit-website">Your website or Facebook page (optional)</label>
               <input
                 id="audit-website"
                 name="website"
                 type="text"
-                required
-                placeholder="yourbusiness.com"
+                placeholder="Website or Facebook page (optional)"
                 className="h-14 rounded-xl bg-ink/60 border border-border px-5 text-base outline-none focus:border-blue transition-colors"
               />
               <label className="sr-only" htmlFor="audit-email">Your email</label>

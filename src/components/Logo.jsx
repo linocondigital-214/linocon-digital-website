@@ -14,11 +14,14 @@ export default function Mark({ className = 'w-8 h-6', gradientId = 'brandGradien
   )
 }
 
-export function Logo({ dark = false }) {
+// compact: for the top menu on phones, where the call, booking and menu
+// buttons share the row (smaller name, and only the mark on very small phones).
+export function Logo({ dark = false, compact = false }) {
+  const size = compact ? 'text-base sm:text-xl max-[359px]:hidden' : 'text-lg sm:text-xl'
   return (
-    <div className="flex items-center gap-3">
+    <div className={`flex items-center ${compact ? 'gap-2 sm:gap-3' : 'gap-3'}`}>
       <Mark />
-      <span className={`font-display text-lg sm:text-xl font-bold whitespace-nowrap ${dark ? 'text-ink' : 'text-text'}`}>
+      <span className={`font-display ${size} font-bold whitespace-nowrap ${dark ? 'text-ink' : 'text-text'}`}>
         LinoCon Digital
       </span>
     </div>

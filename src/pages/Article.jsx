@@ -1,6 +1,6 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { articles, getArticle, formatDate } from '../lib/articles'
+import { getArticle, relatedArticles, articleHtml, loadArticleHtml, formatDate } from '../lib/articles'
 import usePageMeta from '../lib/usePageMeta'
 
 export default function Article() {
@@ -8,6 +8,14 @@ export default function Article() {
   const [searchParams] = useSearchParams()
   const article = getArticle(slug, { preview: searchParams.has('preview') })
   usePageMeta(article?.title ?? 'Article not found', article?.description)
+
+  // The text is usually ready already (loaded with the page); when moving
+  // between articles inside the site it loads here.
+  const html = article ? articleHtml(article.slug) : undefined
+  const [, setLoaded] = useState(0)
+  useEffect(() => {
+    if (article && html === undefined) loadArticleHtml(article.slug).then(() => setLoaded((n) => n + 1))
+  }, [article, html])
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -40,7 +48,7 @@ export default function Article() {
     )
   }
 
-  const more = articles.filter((a) => a.slug !== article.slug).slice(0, 2)
+  const more = relatedArticles(article)
 
   return (
     <article className="min-h-screen pt-40 pb-28">
@@ -73,7 +81,7 @@ export default function Article() {
           />
         )}
 
-        <div className="prose-article" dangerouslySetInnerHTML={{ __html: article.html }} />
+        <div className="prose-article" dangerouslySetInnerHTML={{ __html: html ?? '' }} />
 
         <div className="mt-16 rounded-2xl border border-border bg-surface p-8 md:p-10 flex flex-col gap-5">
           <h2 className="font-display font-bold text-2xl md:text-3xl leading-tight">
@@ -94,9 +102,9 @@ export default function Article() {
         {more.length > 0 && (
           <div className="mt-16">
             <span className="text-xs font-bold tracking-widest uppercase text-text-tertiary">
-              Keep reading
+              Related articles
             </span>
-            <div className="grid sm:grid-cols-2 gap-5 mt-5">
+            <div className="grid md:grid-cols-3 gap-5 mt-5">
               {more.map((a) => (
                 <Link
                   key={a.slug}
@@ -104,6 +112,7 @@ export default function Article() {
                   className="rounded-2xl border border-border p-6 hover:border-blue transition-colors"
                 >
                   <h3 className="font-display font-bold text-lg leading-snug">{a.title}</h3>
+                  {a.description && <p className="text-sm text-text-secondary mt-2">{a.description}</p>}
                   <span className="text-sm text-text-tertiary mt-2 block">{a.minutes} min read</span>
                 </Link>
               ))}
