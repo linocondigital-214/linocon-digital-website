@@ -18,7 +18,7 @@ await build({
   logLevel: 'warn',
   build: { ssr: 'src/entry-server.jsx', outDir: ssrOut, emptyOutDir: true, copyPublicDir: false },
 })
-const { render, pageSchema } = await import(path.join(ssrOut, 'entry-server.js'))
+const { render, pageSchema, pageImage } = await import(path.join(ssrOut, 'entry-server.js'))
 
 const template = await readFile(path.join(dist, 'index.html'), 'utf8')
 const sitemap = await readFile(path.join(root, 'public/sitemap.xml'), 'utf8')
@@ -56,7 +56,8 @@ const escapeText = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
 function setMeta(html, attr, key, value) {
   const re = new RegExp(`(<meta ${attr}="${key}" content=")[^"]*(")`)
-  return html.replace(re, `$1${escapeAttr(value)}$2`)
+  // A function, so a "$" in the text (like "$25") is kept as it is.
+  return html.replace(re, (_, start, end) => `${start}${escapeAttr(value)}${end}`)
 }
 
 let failed = 0
@@ -75,6 +76,13 @@ for (const route of routes) {
       page = setMeta(page, 'name', 'description', description)
       page = setMeta(page, 'property', 'og:description', description)
       page = setMeta(page, 'name', 'twitter:description', description)
+    }
+    const image = pageImage(route)
+    if (image) {
+      page = setMeta(page, 'property', 'og:image', image.url)
+      page = setMeta(page, 'property', 'og:image:width', String(image.width))
+      page = setMeta(page, 'property', 'og:image:height', String(image.height))
+      page = setMeta(page, 'property', 'og:image:alt', image.alt)
     }
     const schema = pageSchema(route)
     if (schema) {

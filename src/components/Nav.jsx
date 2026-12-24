@@ -4,6 +4,7 @@ import { Logo } from './Logo'
 import { SERVICES, servicePath } from '../lib/services'
 import { LIVE_STEPS, stepPath } from '../lib/process'
 import { BOOKS } from '../lib/books'
+import { OFFICE_PHONE, OFFICE_PHONE_TEL } from '../lib/leads'
 
 const SERVICE_ITEMS = [
   ...SERVICES.map((s) => ({ to: servicePath(s), name: s.name, menu: s.menu })),
@@ -177,9 +178,9 @@ export default function Nav() {
           : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-5 md:px-10 h-16 md:h-20 flex items-center justify-between gap-4">
+      <div className="max-w-6xl mx-auto px-5 md:px-10 h-16 md:h-20 flex items-center justify-between gap-2 sm:gap-4">
         <Link to="/" aria-label="LinoCon Digital home" onClick={() => window.scrollTo(0, 0)}>
-          <Logo />
+          <Logo compact />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-4 xl:gap-8 whitespace-nowrap">
@@ -219,12 +220,28 @@ export default function Nav() {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Phones and tablets: one tap to call the office. */}
+          <a
+            href={OFFICE_PHONE_TEL}
+            aria-label={`Call ${OFFICE_PHONE}`}
+            className="lg:hidden shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full border border-white/15"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M5 3h3.5l1.8 4.6-2.3 1.5a11.5 11.5 0 0 0 6.9 6.9l1.5-2.3L21 15.5V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </a>
           <Link
             to="/book"
-            className="flex items-center h-10 md:h-11 px-4 md:px-6 rounded-full bg-gradient-brand text-ink text-sm font-bold whitespace-nowrap"
+            className="flex items-center h-9 sm:h-10 md:h-11 px-3.5 sm:px-4 md:px-6 rounded-full bg-gradient-brand text-ink text-sm font-bold whitespace-nowrap"
           >
-            <span className="sm:hidden">Book a call</span>
+            <span className="min-[420px]:hidden">Book</span>
+            <span className="hidden min-[420px]:inline sm:hidden">Book a call</span>
             <span className="hidden sm:inline">Book a Strategy Call</span>
           </Link>
           <button
@@ -232,7 +249,7 @@ export default function Nav() {
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="lg:hidden w-10 h-10 flex items-center justify-center rounded-full border border-white/15"
+            className="lg:hidden shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full border border-white/15"
           >
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
               {open ? (

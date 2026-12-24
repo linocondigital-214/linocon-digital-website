@@ -1,35 +1,23 @@
-import { marked } from 'marked'
-
 // Every .md file in src/content/articles becomes an article. The file name is the URL slug.
-const files = import.meta.glob('../content/articles/*.md', {
-  query: '?raw',
+// Lists and links only need each article's details (?meta); the full text (?html)
+// is a separate small file per article, loaded only when that article is opened.
+// Both are made by the article-files plugin in vite.config.js.
+const metas = import.meta.glob('../content/articles/*.md', {
+  query: '?meta',
   import: 'default',
   eager: true,
 })
+const bodies = import.meta.glob('../content/articles/*.md', {
+  query: '?html',
+  import: 'default',
+})
 
-function parseFrontmatter(raw) {
-  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/)
-  if (!match) return { data: {}, body: raw }
-  const data = {}
-  for (const line of match[1].split(/\r?\n/)) {
-    const i = line.indexOf(':')
-    if (i === -1) continue
-    const key = line.slice(0, i).trim()
-    const value = line.slice(i + 1).trim().replace(/^["']|["']$/g, '')
-    if (key) data[key] = value
-  }
-  return { data, body: match[2] }
-}
+const slugOf = (path) => path.split('/').pop().replace(/\.md$/, '')
+const bodyLoaders = Object.fromEntries(Object.entries(bodies).map(([path, load]) => [slugOf(path), load]))
 
-function readingTime(text) {
-  const words = text.split(/\s+/).filter(Boolean).length
-  return Math.max(1, Math.round(words / 220))
-}
-
-const all = Object.entries(files)
-  .map(([path, raw]) => {
-    const slug = path.split('/').pop().replace(/\.md$/, '')
-    const { data, body } = parseFrontmatter(raw)
+const all = Object.entries(metas)
+  .map(([path, data]) => {
+    const slug = slugOf(path)
     return {
       slug,
       title: data.title || slug,
@@ -41,9 +29,7 @@ const all = Object.entries(files)
       image: data.image || '',
       imageAlt: data.imageAlt || '',
       draft: data.draft === 'true',
-      minutes: readingTime(body),
-      // Wide tables scroll sideways on phones; tabindex lets keyboard users scroll them too.
-      html: marked.parse(body).replaceAll('<table>', '<table tabindex="0">'),
+      minutes: data.minutes,
     }
   })
   .filter((a) => !a.draft)
@@ -61,6 +47,28 @@ export const articles = all.filter(isPublished)
 // Adding ?preview to an article's URL shows it before its publish date.
 export function getArticle(slug, { preview = false } = {}) {
   return all.find((a) => a.slug === slug && (preview || isPublished(a)))
+}
+
+// Up to `count` other published articles to read next: same topic first, then the newest.
+export function relatedArticles(article, count = 3) {
+  const others = articles.filter((a) => a.slug !== article.slug)
+  const same = others.filter((a) => a.category === article.category)
+  const rest = others.filter((a) => a.category !== article.category)
+  return [...same, ...rest].slice(0, count)
+}
+
+const htmlCache = {}
+
+// The article's full text as HTML, or undefined if it hasn't loaded yet.
+export function articleHtml(slug) {
+  return htmlCache[slug]
+}
+
+export function loadArticleHtml(slug) {
+  if (slug in htmlCache) return Promise.resolve(htmlCache[slug])
+  const load = bodyLoaders[slug]
+  if (!load) return Promise.resolve(undefined)
+  return load().then((html) => (htmlCache[slug] = html))
 }
 
 export function formatDate(date) {

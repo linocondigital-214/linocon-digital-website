@@ -10,6 +10,7 @@ import Process from '../components/sections/Process'
 import Founder from '../components/sections/Founder'
 import Audit from '../components/sections/Audit'
 import FAQ from '../components/sections/FAQ'
+import LatestArticles from '../components/sections/LatestArticles'
 import CTA from '../components/sections/CTA'
 
 export default function Home() {
@@ -33,6 +34,7 @@ export default function Home() {
       <Founder />
       <Audit />
       <FAQ />
+      <LatestArticles />
       <CTA />
     </>
   )

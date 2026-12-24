@@ -5,7 +5,7 @@ import { LazyMotion, domAnimation } from 'framer-motion'
 import App from './App.jsx'
 import { collectPageMeta } from './lib/usePageMeta'
 import { getService } from './lib/services'
-import { getArticle } from './lib/articles'
+import { getArticle, loadArticleHtml } from './lib/articles'
 import { getArea } from './lib/areaPages'
 import { getBundle } from './lib/bundles'
 import { BUNDLE_PAGES } from './lib/bundlePages'
@@ -14,6 +14,8 @@ import { BUNDLE_PAGES } from './lib/bundlePages'
 // plain HTML so Google gets the page's own title, description and text in the
 // first download instead of an empty page.
 export async function render(url) {
+  const slug = url.match(/^\/articles\/([^/]+)$/)?.[1]
+  if (slug) await loadArticleHtml(slug)
   const meta = collectPageMeta()
   const { prelude } = await prerenderToNodeStream(
     <StrictMode>
@@ -30,6 +32,15 @@ export async function render(url) {
 }
 
 const SITE = 'https://linocondigital.com'
+
+// The picture shown when a page is shared on Facebook, LinkedIn and so on:
+// an article's own banner, or null to keep the site's default picture.
+export function pageImage(url) {
+  const slug = url.match(/^\/articles\/([^/]+)$/)?.[1]
+  const a = slug && getArticle(slug, { preview: true })
+  return a?.image ? { url: `${SITE}${a.image}-1600.webp`, width: 1600, height: 837, alt: a.imageAlt || a.title } : null
+}
+
 const ORG = { '@id': `${SITE}/#organization` }
 
 function breadcrumbs(...items) {
